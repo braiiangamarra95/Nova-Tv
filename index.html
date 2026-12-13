@@ -1,50 +1,103 @@
-
-
+ 
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA TV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA TV | Streaming</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d19;color:white;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center;background:#101a2c}
-.logo{font-size:34px;font-weight:bold;color:#38bdf8}
-main{padding:45px 20px;text-align:center}
-h1{font-size:34px}
-p{color:#bdc9d9;line-height:1.6}
-button{background:#0ea5e9;color:white;border:0;border-radius:9px;padding:15px 25px;font-size:17px;font-weight:bold;cursor:pointer}
-section{display:none;padding:25px 20px;text-align:center}
-.card{background:#142238;padding:22px;margin:15px auto;border-radius:12px;max-width:400px}
-footer{text-align:center;padding:25px;color:#8795a9}
+body{margin:0;background:#080b14;color:white;font-family:Arial,sans-serif}
+header{background:#101827;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:27px;font-weight:bold;color:#35baff}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{padding:65px 7%;background:linear-gradient(90deg,#101b32,#172c45);min-height:290px}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{color:#cbd5e1;max-width:500px;line-height:1.5}
+button{border:0;border-radius:7px;padding:12px 20px;background:#0ea5e9;color:white;font-weight:bold;cursor:pointer}
+.search{padding:22px 5%}
+input{width:100%;padding:14px;border-radius:8px;border:1px solid #34445d;background:#172236;color:white;font-size:16px}
+h2{padding:0 5%;font-size:22px}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:16px;padding:10px 5% 30px}
+.pelicula{background:#172236;border-radius:10px;overflow:hidden;cursor:pointer}
+.poster{height:190px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(145deg,#164e63,#312e81)}
+.pelicula h3{font-size:15px;padding:0 10px}
+.pelicula p{font-size:12px;color:#aab8cb;padding:0 10px 10px}
+.detalle{display:none;padding:35px 6%;background:#111c30;min-height:250px}
+.detalle h2{padding:0}
+footer{text-align:center;padding:30px;color:#8795a9;background:#101827}
 </style>
 </head>
 <body>
-<header><div class="logo">NOVA TV</div><p>Tu entretenimiento, en un solo lugar</p></header>
-<main id="inicio">
-<h1>Bienvenido a NOVA TV</h1>
-<p>Descubrí un nuevo espacio de entretenimiento para disfrutar desde tus dispositivos.</p>
-<button onclick="conocer()">Conocer NOVA TV</button>
-</main>
-<section id="catalogo">
-<h1>Explorá NOVA TV</h1>
-<div class="card"><h2>📺 Televisión en vivo</h2><p>Próximamente canales gratuitos y legales.</p></div>
-<div class="card"><h2>🎬 Películas</h2><p>Un catálogo de entretenimiento en crecimiento.</p></div>
-<div class="card"><h2>🍿 Series</h2><p>Contenido para disfrutar cuando quieras.</p></div>
-<button onclick="volver()">Volver al inicio</button>
+
+<header>
+<div class="logo">NOVA TV</div>
+<nav>
+<a href="#peliculas">Películas</a>
+<a href="#series">Series</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Tu entretenimiento comienza aquí</h1>
+<p>Descubrí películas, series y contenido para disfrutar desde cualquier dispositivo.</p>
+<button onclick="document.getElementById('peliculas').scrollIntoView({behavior:'smooth'})">EXPLORAR CATÁLOGO</button>
 </section>
-<footer>© 2026 NOVA TV</footer>
+
+<div class="search">
+<input id="busqueda" type="search" placeholder="Buscar películas o series..." oninput="buscar()">
+</div>
+
+<h2 id="peliculas">🎬 Películas destacadas</h2>
+<div class="catalogo" id="lista">
+<div class="pelicula" onclick="detalle('Aventura espacial','Una historia de aventura y ciencia ficción.')">
+<div class="poster">🚀</div><h3>Aventura espacial</h3><p>Ciencia ficción</p>
+</div>
+<div class="pelicula" onclick="detalle('Misterio nocturno','Un misterio por resolver.')">
+<div class="poster">🌙</div><h3>Misterio nocturno</h3><p>Suspenso</p>
+</div>
+<div class="pelicula" onclick="detalle('El gran viaje','Una aventura para toda la familia.')">
+<div class="poster">🌎</div><h3>El gran viaje</h3><p>Aventura</p>
+</div>
+<div class="pelicula" onclick="detalle('Mundo salvaje','Descubrí la naturaleza.')">
+<div class="poster">🦁</div><h3>Mundo salvaje</h3><p>Documental</p>
+</div>
+</div>
+
+<h2 id="series">🍿 Series</h2>
+<div class="catalogo">
+<div class="pelicula" onclick="detalle('Historias increíbles','Una colección de historias originales.')">
+<div class="poster">🎭</div><h3>Historias increíbles</h3><p>Drama</p>
+</div>
+<div class="pelicula" onclick="detalle('Planeta azul','Un viaje por nuestro planeta.')">
+<div class="poster">🌊</div><h3>Planeta azul</h3><p>Documental</p>
+</div>
+</div>
+
+<section class="detalle" id="detalle">
+<h2 id="titulo"></h2>
+<p id="descripcion"></p>
+<p>Contenido de muestra. La reproducción estará disponible cuando incorporemos videos autorizados.</p>
+<button onclick="cerrar()">VOLVER AL CATÁLOGO</button>
+</section>
+
+<footer>© 2026 NOVA TV · Tu entretenimiento en un solo lugar</footer>
+
 <script>
-function conocer(){
-document.getElementById('inicio').style.display='none';
-document.getElementById('catalogo').style.display='block';
-window.scrollTo(0,0);
+function detalle(t,d){
+document.getElementById('titulo').textContent=t;
+document.getElementById('descripcion').textContent=d;
+document.getElementById('detalle').style.display='block';
+document.getElementById('detalle').scrollIntoView({behavior:'smooth'});
 }
-function volver(){
-document.getElementById('catalogo').style.display='none';
-document.getElementById('inicio').style.display='block';
-window.scrollTo(0,0);
+function cerrar(){
+document.getElementById('detalle').style.display='none';
+}
+function buscar(){
+let q=document.getElementById('busqueda').value.toLowerCase();
+document.querySelectorAll('#lista .pelicula').forEach(p=>{
+p.style.display=p.textContent.toLowerCase().includes(q)?'block':'none';
+});
 }
 </script>
 </body>
