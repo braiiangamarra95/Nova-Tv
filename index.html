@@ -45,7 +45,14 @@ footer{text-align:center;color:#687a93;padding:30px}
 <input id="search" placeholder="🔎 Buscar contenido..." oninput="filterContent()">
 
 <div id="playerBox">
+<div id="videoContainer">
 <video id="player" controls playsinline></video>
+<iframe id="youtubePlayer"
+width="100%" height="260"
+style="display:none;border:0;border-radius:10px"
+allow="autoplay; encrypted-media; picture-in-picture"
+allowfullscreen></iframe>
+</div>
 <p id="playerTitle"></p>
 <div id="message">Seleccioná un contenido para reproducir.</div>
 <button onclick="closePlayer()">Cerrar reproductor</button>
@@ -59,11 +66,12 @@ footer{text-align:center;color:#687a93;padding:30px}
 
 <script>
 const items={
+
 tv:[
-{name:"Canal 1",icon:"📡",desc:"Televisión en vivo"},
-{name:"Canal 2",icon:"📺",desc:"Televisión en vivo"},
-{name:"Canal 3",icon:"🌎",desc:"Televisión en vivo"},
-{name:"Canal 4",icon:"⭐",desc:"Televisión en vivo"}
+{name:"TV Pública",icon:"📺",desc:"Televisión argentina",youtube:""},
+{name:"Canal 12 Misiones",icon:"🌎",desc:"Noticias de Misiones",youtube:""},
+{name:"TN",icon:"📡",desc:"Noticias en vivo",youtube:""},
+{name:"C5N",icon:"⭐",desc:"Noticias en vivo",youtube:""}
 ],
 movies:[
 {name:"Películas",icon:"🎬",desc:"Próximamente"},
@@ -94,30 +102,49 @@ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"))
 btn.classList.add("active");
 render();
 }
-function selectItem(i){
 
+function selectItem(i){
  const item=items[category][i];
  const player=document.getElementById("player");
+ const youtube=document.getElementById("youtubePlayer");
+
  document.getElementById("playerBox").style.display="block";
  document.getElementById("playerTitle").textContent=item.name;
 
- const demoURL="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
- player.src=demoURL;
+ player.pause();
+ player.removeAttribute("src");
+ player.load();
+ youtube.style.display="none";
+ youtube.src="";
+
+ if(item.youtube){
+  player.style.display="none";
+  youtube.style.display="block";
+  youtube.src="https://www.youtube-nocookie.com/embed/"+item.youtube+"?autoplay=1";
+  document.getElementById("message").textContent="Conectando con YouTube...";
+ }else{
+  player.style.display="block";
+  player.src=item.url || "";
+  player.load();
+  document.getElementById("message").textContent="Seleccioná Play para reproducir.";
+ }
+}
+ 
+function closePlayer(){
+ const player=document.getElementById("player");
+ const youtube=document.getElementById("youtubePlayer");
+
+ player.pause();
+ player.removeAttribute("src");
  player.load();
 
- document.getElementById("message").textContent=
- "Reproduciendo video de prueba.";
+ youtube.src="";
+ youtube.style.display="none";
 
- player.play().catch(()=>{
-  document.getElementById("message").textContent=
-  "Tocá el botón Play para iniciar el video.";
- });
+ document.getElementById("playerBox").style.display="none";
 }
+ 
 
-function closePlayer(){
-document.getElementById("player").pause();
-document.getElementById("playerBox").style.display="none";
-}
 function filterContent(){
 const q=document.getElementById("search").value.toLowerCase();
 document.querySelectorAll(".channel").forEach(el=>{
