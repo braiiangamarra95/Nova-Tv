@@ -1,104 +1,120 @@
- 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVA TV | Streaming</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA TV</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080b14;color:white;font-family:Arial,sans-serif}
-header{background:#101827;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:27px;font-weight:bold;color:#35baff}
-nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
-.hero{padding:65px 7%;background:linear-gradient(90deg,#101b32,#172c45);min-height:290px}
-.hero h1{font-size:38px;margin:0 0 15px}
-.hero p{color:#cbd5e1;max-width:500px;line-height:1.5}
-button{border:0;border-radius:7px;padding:12px 20px;background:#0ea5e9;color:white;font-weight:bold;cursor:pointer}
-.search{padding:22px 5%}
-input{width:100%;padding:14px;border-radius:8px;border:1px solid #34445d;background:#172236;color:white;font-size:16px}
-h2{padding:0 5%;font-size:22px}
-.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:16px;padding:10px 5% 30px}
-.pelicula{background:#172236;border-radius:10px;overflow:hidden;cursor:pointer}
-.poster{height:190px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(145deg,#164e63,#312e81)}
-.pelicula h3{font-size:15px;padding:0 10px}
-.pelicula p{font-size:12px;color:#aab8cb;padding:0 10px 10px}
-.detalle{display:none;padding:35px 6%;background:#111c30;min-height:250px}
-.detalle h2{padding:0}
-footer{text-align:center;padding:30px;color:#8795a9;background:#101827}
+header{padding:22px;background:#101729;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:26px;font-weight:900;color:#36aaff}
+.logo span{color:white}
+header small{color:#9daec5}
+nav{display:flex;gap:10px;padding:15px;overflow:auto}
+nav button{background:#1b2940;color:white;border:0;padding:12px 18px;border-radius:22px;white-space:nowrap}
+nav button.active{background:#168bff}
+main{padding:16px}
+h2{font-size:20px}
+#search{width:100%;padding:14px;border-radius:12px;border:1px solid #263954;background:#111b2c;color:white;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.channel{background:#131e30;border:1px solid #263750;border-radius:13px;padding:20px 10px;text-align:center;cursor:pointer}
+.channel .symbol{font-size:34px}
+.channel strong{display:block;margin-top:9px}
+.channel small{color:#9aabc2}
+#playerBox{display:none;background:#101729;border-radius:14px;padding:12px;margin-bottom:20px}
+video{width:100%;background:black;border-radius:10px;max-height:260px}
+#message{color:#aebdd0;font-size:13px;margin-top:10px}
+footer{text-align:center;color:#687a93;padding:30px}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">NOVA TV</div>
-<nav>
-<a href="#peliculas">Películas</a>
-<a href="#series">Series</a>
-</nav>
+<div class="logo">NOVA <span>TV</span></div>
+<small>ENTRETENIMIENTO</small>
 </header>
 
-<section class="hero">
-<h1>Tu entretenimiento comienza aquí</h1>
-<p>Descubrí películas, series y contenido para disfrutar desde cualquier dispositivo.</p>
-<button onclick="document.getElementById('peliculas').scrollIntoView({behavior:'smooth'})">EXPLORAR CATÁLOGO</button>
-</section>
+<nav>
+<button class="active" onclick="showCategory('tv',this)">📺 TV en vivo</button>
+<button onclick="showCategory('movies',this)">🎬 Películas</button>
+<button onclick="showCategory('series',this)">🍿 Series</button>
+</nav>
 
-<div class="search">
-<input id="busqueda" type="search" placeholder="Buscar películas o series..." oninput="buscar()">
-</div>
+<main>
+<input id="search" placeholder="🔎 Buscar contenido..." oninput="filterContent()">
 
-<h2 id="peliculas">🎬 Películas destacadas</h2>
-<div class="catalogo" id="lista">
-<div class="pelicula" onclick="detalle('Aventura espacial','Una historia de aventura y ciencia ficción.')">
-<div class="poster">🚀</div><h3>Aventura espacial</h3><p>Ciencia ficción</p>
-</div>
-<div class="pelicula" onclick="detalle('Misterio nocturno','Un misterio por resolver.')">
-<div class="poster">🌙</div><h3>Misterio nocturno</h3><p>Suspenso</p>
-</div>
-<div class="pelicula" onclick="detalle('El gran viaje','Una aventura para toda la familia.')">
-<div class="poster">🌎</div><h3>El gran viaje</h3><p>Aventura</p>
-</div>
-<div class="pelicula" onclick="detalle('Mundo salvaje','Descubrí la naturaleza.')">
-<div class="poster">🦁</div><h3>Mundo salvaje</h3><p>Documental</p>
-</div>
+<div id="playerBox">
+<video id="player" controls playsinline></video>
+<p id="playerTitle"></p>
+<div id="message">Seleccioná un contenido para reproducir.</div>
+<button onclick="closePlayer()">Cerrar reproductor</button>
 </div>
 
-<h2 id="series">🍿 Series</h2>
-<div class="catalogo">
-<div class="pelicula" onclick="detalle('Historias increíbles','Una colección de historias originales.')">
-<div class="poster">🎭</div><h3>Historias increíbles</h3><p>Drama</p>
-</div>
-<div class="pelicula" onclick="detalle('Planeta azul','Un viaje por nuestro planeta.')">
-<div class="poster">🌊</div><h3>Planeta azul</h3><p>Documental</p>
-</div>
-</div>
+<h2 id="heading">Canales disponibles</h2>
+<div class="grid" id="content"></div>
+</main>
 
-<section class="detalle" id="detalle">
-<h2 id="titulo"></h2>
-<p id="descripcion"></p>
-<p>Contenido de muestra. La reproducción estará disponible cuando incorporemos videos autorizados.</p>
-<button onclick="cerrar()">VOLVER AL CATÁLOGO</button>
-</section>
-
-<footer>© 2026 NOVA TV · Tu entretenimiento en un solo lugar</footer>
+<footer>NOVA TV · Tu entretenimiento en un solo lugar</footer>
 
 <script>
-function detalle(t,d){
-document.getElementById('titulo').textContent=t;
-document.getElementById('descripcion').textContent=d;
-document.getElementById('detalle').style.display='block';
-document.getElementById('detalle').scrollIntoView({behavior:'smooth'});
+const items={
+tv:[
+{name:"Canal 1",icon:"📡",desc:"Televisión en vivo"},
+{name:"Canal 2",icon:"📺",desc:"Televisión en vivo"},
+{name:"Canal 3",icon:"🌎",desc:"Televisión en vivo"},
+{name:"Canal 4",icon:"⭐",desc:"Televisión en vivo"}
+],
+movies:[
+{name:"Películas",icon:"🎬",desc:"Próximamente"},
+{name:"Acción",icon:"💥",desc:"Próximamente"},
+{name:"Comedia",icon:"😂",desc:"Próximamente"}
+],
+series:[
+{name:"Series",icon:"🍿",desc:"Próximamente"},
+{name:"Drama",icon:"🎭",desc:"Próximamente"},
+{name:"Aventura",icon:"🚀",desc:"Próximamente"}
+]
+};
+let category="tv";
+function render(){
+const list=items[category];
+document.getElementById("content").innerHTML=list.map((item,i)=>`
+<div class="channel" onclick="selectItem(${i})">
+<div class="symbol">${item.icon}</div>
+<strong>${item.name}</strong>
+<small>${item.desc}</small>
+</div>`).join("");
+document.getElementById("heading").textContent=
+category==="tv"?"Canales disponibles":category==="movies"?"Películas":"Series";
 }
-function cerrar(){
-document.getElementById('detalle').style.display='none';
+function showCategory(cat,btn){
+category=cat;
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render();
 }
-function buscar(){
-let q=document.getElementById('busqueda').value.toLowerCase();
-document.querySelectorAll('#lista .pelicula').forEach(p=>{
-p.style.display=p.textContent.toLowerCase().includes(q)?'block':'none';
+function selectItem(i){
+const item=items[category][i];
+document.getElementById("playerBox").style.display="block";
+document.getElementById("playerTitle").textContent=item.name;
+document.getElementById("message").textContent=
+"Este contenido todavía no tiene un enlace de reproducción configurado.";
+document.getElementById("player").pause();
+document.getElementById("player").removeAttribute("src");
+document.getElementById("player").load();
+}
+function closePlayer(){
+document.getElementById("player").pause();
+document.getElementById("playerBox").style.display="none";
+}
+function filterContent(){
+const q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".channel").forEach(el=>{
+el.style.display=el.innerText.toLowerCase().includes(q)?"block":"none";
 });
 }
+render();
 </script>
 </body>
 </html>
